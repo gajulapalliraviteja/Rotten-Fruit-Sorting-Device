@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "G Ravi teja",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 294.6, "left": 204.4, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot1",
+      "top": 312.2,
+      "left": -58.6,
+      "rotate": 270,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 83.2,
+      "left": 591.2,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 17.2,
+      "left": 316.8,
+      "attrs": { "hornColor": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -70.8,
+      "left": 138.2,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -122.4,
+      "left": 174.6,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "uno:5V", "bb1:tp.1", "red", [ "v0" ] ],
+    [ "uno:GND.2", "bb1:tn.1", "black", [ "v0" ] ],
+    [ "pot1:VCC", "bb1:tp.2", "red", [ "h0" ] ],
+    [ "pot1:SIG", "bb1:tn.3", "green", [ "h0" ] ],
+    [ "pot1:GND", "uno:A0", "black", [ "v0" ] ],
+    [ "lcd1:SDA", "uno:A4", "green", [ "h0" ] ],
+    [ "lcd1:SCL", "uno:A5", "green", [ "h0" ] ],
+    [ "lcd1:VCC", "bb1:tp.4", "red", [ "h0" ] ],
+    [ "lcd1:GND", "bb1:tn.4", "black", [ "h0" ] ],
+    [ "servo1:GND", "bb1:tn.5", "black", [ "h0" ] ],
+    [ "servo1:V+", "bb1:tp.5", "green", [ "h0" ] ],
+    [ "servo1:PWM", "uno:9", "green", [ "h0" ] ],
+    [ "led1:A", "uno:4", "green", [ "v0" ] ],
+    [ "bz1:2", "uno:5", "green", [ "v48", "h-10" ] ],
+    [ "led1:C", "bb1:tn.7", "green", [ "v0" ] ],
+    [ "bz1:1", "bb1:tn.8", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
